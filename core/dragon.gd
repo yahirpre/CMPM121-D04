@@ -33,6 +33,7 @@ func turn(direction: Vector2i) -> void:
 func grow(amount: int):
 	move_delay_max -= amount
 	move_delay_current = 0
+	body.append(body[0])
 
 
 ## Advance one cell, taking the next queued turn first. Wrapping around the grid is a
