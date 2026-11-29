@@ -27,9 +27,11 @@ func _init(grid_size: Vector2i) -> void:
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> bool:
-	dragon.tick()
-	check_crash(dragon.body[0])
-	check_eat(dragon.body[0])
+
+	if state.result == 0:
+		dragon.tick()
+		check_crash(dragon.body[0])
+		check_eat(dragon.body[0])
 
 	return not state.result
 
