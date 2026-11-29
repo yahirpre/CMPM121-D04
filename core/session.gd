@@ -27,7 +27,6 @@ func _init(grid_size: Vector2i) -> void:
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> bool:
-
 	if state.result == 0:
 		dragon.tick()
 		check_crash(dragon.body[0])
@@ -66,4 +65,4 @@ func check_eat(cell: Vector2i):
 
 
 func spawn_fish(grid_size):
-	fish = Vector2i(rng.randi_range(2, grid_size.x-2), rng.randi_range(2, grid_size.y-2))
+	fish = Vector2i(rng.randi_range(2, grid_size.x - 2), rng.randi_range(2, grid_size.y - 2))
