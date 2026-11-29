@@ -17,6 +17,8 @@ var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (
 var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var fish := MeshInstance3D.new()
+var score_label := Label.new()
+
 var _clock := 0.0
 
 
@@ -25,8 +27,21 @@ func _ready() -> void:
 	_build_stage()
 	_draw_dragon()
 
+	var canvas := CanvasLayer.new()
+	add_child(canvas)
+
+	score_label.position = Vector2(20, 20)
+	score_label.add_theme_font_size_override("font_size", 24)
+	canvas.add_child(score_label)
+
+	_draw_score()
+
 	add_child(fish)
 	_draw_fish()
+
+
+func _draw_score() -> void:
+	score_label.text = "Score: " + str(session.state.score)
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
@@ -43,6 +58,7 @@ func _process(delta: float) -> void:
 		session.tick()
 		_draw_dragon()
 		_draw_fish()
+		_draw_score()
 	_follow(delta)
 
 
