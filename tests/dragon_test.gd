@@ -29,4 +29,3 @@ func test_wraps_at_the_edge() -> void:
 	for i in 5:
 		dragon.tick()
 	assert_eq(dragon.body[0], Vector2i(0, 5))
-
