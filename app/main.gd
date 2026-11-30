@@ -97,7 +97,6 @@ func _draw_dragon() -> void:
 func _draw_fish() -> void:
 	fish.mesh = meshes["fish"]
 	fish.position = _center(session.fish)
-	print(fish.position)
 
 
 func _center(cell: Vector2i) -> Vector3:
