@@ -60,10 +60,10 @@ func test_delay_affects_movement() -> void:
 func test_speed_up_after_eating() -> void:
 	var dragon := Dragon.new(Vector2i(10, 10))
 	var init_delay = dragon.move_delay_max
-	dragon.grow(1)
+	dragon.grow()
 	assert_eq(dragon.move_delay_max, init_delay - 1)
 
-	dragon.grow(2)
+	dragon.grow()
 	assert_eq(dragon.move_delay_max, init_delay - 3)
 
 
@@ -73,5 +73,5 @@ func test_growing_resets_move_delay_progress() -> void:
 	dragon.count_delay()
 	assert_eq(dragon.move_delay_current, 2)
 
-	dragon.grow(1)
+	dragon.grow()
 	assert_eq(dragon.move_delay_current, 0)
