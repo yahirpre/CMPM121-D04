@@ -35,17 +35,18 @@ func _init(level_path: String) -> void:
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> bool:
 	if state.result == 0 and game_started:
-		dragon.tick()
-		check_crash(dragon.body[0])
-		check_eat(dragon.body[0])
+		if check_crash(dragon.next_cell()):
+			Sound.sound_bus.play_crash()
+			lose()
+		else:
+			dragon.tick()
+			check_eat(dragon.body[0])
 
 	return not state.result
 
 
-func check_crash(cell: Vector2i):
-	if board.is_solid(cell) == true or is_dragon_body(cell) == true:
-		Sound.sound_bus.play_crash()
-		lose()
+func check_crash(cell: Vector2i) -> bool:
+	return board.is_solid(cell) == true or is_dragon_body(cell) == true
 
 
 func is_dragon_body(cell: Vector2i) -> bool:
@@ -59,6 +60,7 @@ func is_dragon_body(cell: Vector2i) -> bool:
 
 func lose():
 	print("Lose")
+	Sound.sound_bus.play_crash()
 	state.result = -1
 
 
