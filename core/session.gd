@@ -13,6 +13,7 @@ var rng := RandomNumberGenerator.new()
 
 # result: -1 is loss, result: 1 is win, result: 0 is in-play
 var state: Dictionary = {"score": 0, "result": 0}
+var gameStarted: bool = false
 
 
 func _init(grid_size: Vector2i) -> void:
@@ -27,7 +28,7 @@ func _init(grid_size: Vector2i) -> void:
 ## own body and with solid tiles (board.is_solid). Each needs the dragon and something
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> bool:
-	if state.result == 0:
+	if state.result == 0 and gameStarted:
 		dragon.tick()
 		check_crash(dragon.body[0])
 		check_eat(dragon.body[0])
