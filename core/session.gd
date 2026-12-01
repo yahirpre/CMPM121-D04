@@ -20,14 +20,7 @@ var game_started: bool = false
 
 
 func _init(level_path: String) -> void:
-	var level_data = Board.convert_file_to_array(level_path)
-
-	if level_data.is_empty():
-		printerr("Could not load level: ", level_path)
-		return
-
-	board = Board.build_from_text_array(level_data)
-
+	board = Board.build_from_text_array(Board.convert_file_to_array(level_path))
 	state["level"] = level_path.get_file().trim_suffix(LEVEL_FILE_EXTENSION)
 
 	var grid_size: Vector2i = board.size
