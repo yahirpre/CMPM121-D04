@@ -93,9 +93,9 @@ def make_materials():
         "*": pbr_material("Spots", "#5d630e", metallic=0.2, roughness=0.45),
         "e": pbr_material("Eye", "#ffb22e", emission="#ffa21a", strength=4.0),
         "o": pbr_material("Ember", "#ff6a1a", emission="#ff4a08", strength=3.0),
-        "s": pbr_material("Stone", "#9e9883", roughness=0.85),
+        "s": pbr_material("Sand", "#c6ab83", roughness=0.85),
         "t": pbr_material("Moss", "#6f8558", roughness=0.9),
-        "w": pbr_material("Brick", "#6b4d3d", roughness=0.9),
+        "w": pbr_material("Brick", "#49423f", roughness=0.9),
         "f": pbr_material("Fish", "#80b4c4", metallic=0.2, roughness=0.5)
     })
 
