@@ -5,6 +5,7 @@ class_name Session
 extends RefCounted
 
 const LEVEL_FILE_EXTENSION = ".txt"
+const Sound = preload("res://app/sound.gd")
 
 var board: Board
 var dragon: Dragon
@@ -44,6 +45,7 @@ func tick() -> bool:
 
 func check_crash(cell: Vector2i):
 	if board.is_solid(cell) == true or is_dragon_body(cell) == true:
+		Sound.sound_bus.play_crash()
 		lose()
 
 
