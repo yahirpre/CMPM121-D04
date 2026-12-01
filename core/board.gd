@@ -4,6 +4,12 @@
 class_name Board
 extends RefCounted
 
+const DELIMITERS = [
+	"", # Empty
+	" ", # Also empty
+	"//" # Comment
+]
+
 ## What each tile kind means to the rules.
 const TILES := {
 	"floor": {"solid": false},
@@ -23,8 +29,8 @@ const TILES := {
 
 var size: Vector2i
 var tiles := {}  # Vector2i cell -> tile kind name
-var playerSpawn: Vector2i = Vector2i.ZERO
-var foodSpawns: Array[Vector2i]
+var player_spawn: Vector2i = Vector2i.ZERO
+var food_spawns: Array[Vector2i] = [Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO]
 
 
 ## A floor ringed by walls: the default until you load levels from text files.
@@ -45,9 +51,6 @@ func kind_at(cell: Vector2i) -> String:
 func is_solid(cell: Vector2i) -> bool:
 	return TILES[kind_at(cell)].solid
 
-static func build_from_text_file(filePath: String) -> Board:
-	return(build_from_text_array(convert_file_to_array(filePath)))
-
 static func convert_file_to_array(filePath: String) -> Array[String]:
 	if (FileAccess.file_exists(filePath) == false):
 		printerr("\"" + filePath + "\" doesn't exist!")
@@ -59,7 +62,20 @@ static func convert_file_to_array(filePath: String) -> Array[String]:
 	var cooked_level: Array[String] = []
 
 	while raw_level.get_position() < raw_level.get_length():
-		cooked_level.append(raw_level.get_line())
+		var line: String = raw_level.get_line()
+		# print("Line is \"", line, "\"")
+		var skip = false
+		for delimiter in DELIMITERS:
+			if (line.length() >= delimiter.length()):
+				for i in delimiter.length():
+					if (line[i] == delimiter[i]):
+						skip = true
+			else:
+				skip = true
+
+		if (skip == false):
+			cooked_level.append(line)
+		
 
 	return(cooked_level)
 
@@ -77,11 +93,27 @@ static func build_from_text_array(level: Array[String], strict_validate: bool = 
 			var point = Vector2i(x, y)
 			var tile = get_tile(level[y][x])
 
-			if (is_edge(point, board.size)): tile = "wall"
+			if (board.is_edge(point, board.size)): tile = "wall"
+
+			if (tile == "player"):
+				board.player_spawn = point
+				tile = "floor"
+
+			if (tile.is_valid_int()):
+				var spawn_num:int = tile.to_int()
+				if (board.food_spawns[spawn_num] != Vector2i.ZERO):
+					printerr(point, " is food #", spawn_num, ", but that one already exists at ", board.food_spawns[spawn_num])
+				elif (spawn_num > board.food_spawns.size()): # Theoretically, this shouldn't be possible, but just to be safe...
+					printerr(point, " is not a valid food spawn number!")
+				else:
+					board.food_spawns[spawn_num] = point
+					tile = "floor"
 
 			board.tiles[point] = tile
-			if (tile == "player"):
-				board.playerSpawn = point
+
+	# Clean the food spawns of placeholders
+	while board.food_spawns.has(Vector2i.ZERO):
+		board.food_spawns.erase(Vector2i.ZERO)
 
 	if (strict_validate == true):
 		if (validate_board(board) == true): 
@@ -97,27 +129,27 @@ static func validate_board(board: Board) -> bool:
 
 	# Validate border
 	for point in board.tiles.keys():
-		if (is_edge(point, board.size) and board.tiles[point] != "wall"):
-			printerr(point, " is a gap in the level edge!")
+		if (board.is_edge(point, board.size) and board.tiles[point] != "wall"):
+			printerr("Board validation issue: ", point, " is a gap in the level edge!")
 			result = false
 
 	# Validate player spawn
-	if (board.playerSpawn == Vector2i.ZERO):
-		printerr("Level has no spawn point!")
+	if (board.player_spawn == Vector2i.ZERO):
+		printerr("Board validation issue: ", "Level has no spawn point!")
 		result = false
 
 	# validate food spawns
-	if (board.foodSpawns.size() == 0):
-		printerr("Board has no food!")
+	if (board.food_spawns.size() == 0):
+		printerr("Board validation issue: ", "Board has no food!")
 		result = false
-	elif (board.foodSpawns.size() > 10):
-		printerr("Board has too much food! ", board.foodSpawns.size)
+	elif (board.food_spawns.size() > 10):
+		printerr("Board validation issue: ", "Board has too much food! ", board.food_spawns.size)
 		result = false
 
-	for i in range(0,board.foodSpawns.size):
-		var point: Vector2i = board.foodSpawns[i]
-		if (is_edge(point, board.size) || is_solid(point)):
-			printerr("Food ", i, " is spawns inside a wall! ", point)
+	for i in range(0, board.food_spawns.size()):
+		var point: Vector2i = board.food_spawns[i]
+		if (board.is_edge(point, board.size) || board.is_solid(point)):
+			printerr("Board validation issue: ", "Food ", i, " is spawns inside a wall! ", point)
 			result = false
 	
 	return(result)

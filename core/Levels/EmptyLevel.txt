@@ -1,0 +1,40 @@
+// 30x30
+// I'm a template! Please edit me!
+// These are comments. They shouldn't be parsed by the decoder
+
+// The white space above will also be ignored
+// The character codes are this:
+//  [#]: wall
+//  [ ]: empty/floor
+//  [e]: player spawn
+//  [0-9]: food spawn in order from lowest to highest
+##############################
+#   e                        #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+#                            #
+##############################

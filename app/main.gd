@@ -12,7 +12,7 @@ const DIRECTIONS := {
 	"ui_right": Vector2i.RIGHT,
 }
 
-var session := Session.new(GRID)
+var session := Session.new()
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()

@@ -4,6 +4,11 @@
 class_name Session
 extends RefCounted
 
+const LEVELS_FOLDER = "./core/Levels/"
+const LEVEL_NAME = "Level1.txt"
+const LEVEL_PATH = LEVELS_FOLDER + LEVEL_NAME
+const LEVEL_FILE_EXTENSION = ".txt"
+
 var board: Board
 var dragon: Dragon
 var fish: Vector2i
@@ -13,15 +18,16 @@ var rng_seed: int = 121
 var rng := RandomNumberGenerator.new()
 
 # result: -1 is loss, result: 1 is win, result: 0 is in-play
-var state: Dictionary = {"score": 0, "result": 0}
+var state: Dictionary = {"score": 0, "result": 0, "level": LEVEL_NAME.trim_suffix(LEVEL_FILE_EXTENSION)}
 
 
-func _init(grid_size: Vector2i) -> void:
-	board = Board.bordered(grid_size)
-	dragon = Dragon.new(grid_size)
+func _init() -> void:
+	board = Board.build_from_text_array(Board.convert_file_to_array(LEVEL_PATH))
+	var grid_size: Vector2i = board.size
+	dragon = Dragon.new(board.player_spawn, grid_size)
 	grid = grid_size
 	rng.seed = rng_seed
-	spawn_fish_random(grid)
+	spawn_fish_next()
 
 
 ## One step of the rules. TODO for D4: food, growth, and collisions with the dragon's
@@ -62,7 +68,8 @@ func check_eat(cell: Vector2i):
 		state.score += 1
 
 		# change fish position
-		spawn_fish_random(grid)
+		# spawn_fish_random(grid)
+		spawn_fish_next()
 
 
 func spawn_fish_random(grid_size):
@@ -70,9 +77,14 @@ func spawn_fish_random(grid_size):
 
 func spawn_fish_at(point: Vector2i):
 	if (board.is_solid(point) == false):
+		print("Spawning fish at ", point)
 		fish = point
 
-func spawn_next_fish():
-	while (next_fish < board.fishSpawns.size()):
-		spawn_fish_at(board.fishSpawns[next_fish])
+func spawn_fish_next():
+	if (next_fish < board.food_spawns.size()):
+		print("Spawning fish #", next_fish)
+		spawn_fish_at(board.food_spawns[next_fish])
 		next_fish += 1
+	else:
+		print("All marked fish were eaten. Spawning randomly")
+		spawn_fish_random(board.size)
