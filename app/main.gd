@@ -11,8 +11,11 @@ const DIRECTIONS := {
 	"ui_left": Vector2i.LEFT,
 	"ui_right": Vector2i.RIGHT,
 }
+const LEVELS_FOLDER = "./core/Levels/"
+const LEVEL_NAME = "Level1.txt"
+const LEVEL_PATH = LEVELS_FOLDER + LEVEL_NAME
 
-var session := Session.new(GRID)
+var session := Session.new(LEVEL_PATH)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
