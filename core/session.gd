@@ -5,7 +5,6 @@ class_name Session
 extends RefCounted
 
 const LEVEL_FILE_EXTENSION = ".txt"
-const Sound = preload("res://app/sound.gd")
 
 var board: Board
 var dragon: Dragon
@@ -87,13 +86,15 @@ func check_eat(cell: Vector2i):
 func spawn_fish_random(grid_size):
 	fish = Vector2i(rng.randi_range(2, grid_size.x - 2), rng.randi_range(2, grid_size.y - 2))
 
+
 func spawn_fish_at(point: Vector2i):
-	if (board.is_solid(point) == false):
+	if board.is_solid(point) == false:
 		print("Spawning fish at ", point)
 		fish = point
 
+
 func spawn_fish_next():
-	if (next_fish < board.food_spawns.size()):
+	if next_fish < board.food_spawns.size():
 		print("Spawning fish #", next_fish)
 		spawn_fish_at(board.food_spawns[next_fish])
 		next_fish += 1

@@ -9,23 +9,22 @@ var eat_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	sound_bus = self
 
-    sound_bus = self
-	
-    crash_player = AudioStreamPlayer.new()
-    eat_player = AudioStreamPlayer.new()
+	crash_player = AudioStreamPlayer.new()
+	eat_player = AudioStreamPlayer.new()
 
-    add_child(crash_player)
-    add_child(eat_player)
+	add_child(crash_player)
+	add_child(eat_player)
 
 	# load audio files
-    crash_player.stream = preload("res://sounds/game_over.wav")
-    eat_player.stream = preload("res://sounds/slurp.wav")
+	crash_player.stream = preload("res://sounds/game_over.wav")
+	eat_player.stream = preload("res://sounds/slurp.wav")
 
 
 func play_crash() -> void:
-    crash_player.play()
+	crash_player.play()
 
 
 func play_eat() -> void:
-    eat_player.play()
+	eat_player.play()

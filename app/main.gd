@@ -21,13 +21,11 @@ var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var fish := MeshInstance3D.new()
 var score_label := Label.new()
-const Sound = preload("res://app/sound.gd")
 
 var _clock := 0.0
 
 
 func _ready() -> void:
-
 	var sound_bus = Sound.new()
 	add_child(sound_bus)
 
