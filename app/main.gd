@@ -48,9 +48,8 @@ func _draw_score() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
-			session.gameStarted = true
+			session.game_started = true
 			session.dragon.turn(DIRECTIONS[action])
-			
 
 
 func _process(delta: float) -> void:
