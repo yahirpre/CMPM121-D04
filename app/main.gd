@@ -13,7 +13,8 @@ const DIRECTIONS := {
 }
 const LEVELS_FOLDER = "res://core/Levels/"
 const LEVEL_NAME = "Level1.txt"
-const LEVEL_PATH = LEVELS_FOLDER + LEVEL_NAME
+# const LEVEL_PATH = LEVELS_FOLDER + LEVEL_NAME
+const LEVEL_PATH = "res://core/Levels/Level1.txt"
 
 var session := Session.new(LEVEL_PATH)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
@@ -26,6 +27,9 @@ var _clock := 0.0
 
 
 func _ready() -> void:
+	print("Loading level from: ", LEVEL_PATH)
+	print("Level exists: ", FileAccess.file_exists(LEVEL_PATH))
+
 	var sound_bus = Sound.new()
 	add_child(sound_bus)
 

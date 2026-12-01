@@ -20,6 +20,12 @@ var game_started: bool = false
 
 
 func _init(level_path: String) -> void:
+	print("Session received path: ", level_path)
+
+	var level_data = Board.convert_file_to_array(level_path)
+
+	print("Loaded level lines: ", level_data.size())
+
 	board = Board.build_from_text_array(Board.convert_file_to_array(level_path))
 	state["level"] = level_path.get_file().trim_suffix(LEVEL_FILE_EXTENSION)
 
