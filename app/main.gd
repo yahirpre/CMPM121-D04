@@ -11,7 +11,7 @@ const DIRECTIONS := {
 	"ui_left": Vector2i.LEFT,
 	"ui_right": Vector2i.RIGHT,
 }
-const LEVELS_FOLDER = "./core/Levels/"
+const LEVELS_FOLDER = "res://core/Levels/"
 const LEVEL_NAME = "Level1.txt"
 const LEVEL_PATH = LEVELS_FOLDER + LEVEL_NAME
 
