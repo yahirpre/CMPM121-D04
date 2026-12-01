@@ -36,9 +36,16 @@ func tick() -> bool:
 
 
 func check_crash(cell: Vector2i):
-	if board.is_solid(cell) == true:
+	if board.is_solid(cell) == true or is_dragon_body(cell) == true:
 		lose()
 
+func is_dragon_body(cell: Vector2i) -> bool:
+	#start at index 1 to skip head
+	for i in range(1, dragon.body.size()):
+		if dragon.body[i] == cell:
+			return true
+
+	return false
 
 func lose():
 	print("Lose")
