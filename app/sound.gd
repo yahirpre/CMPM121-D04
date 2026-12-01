@@ -20,7 +20,7 @@ func _ready() -> void:
 
 	# load audio files
     crash_player.stream = preload("res://sounds/game_over.wav")
-    eat_player.stream = preload("res://sounds/game_over.wav")
+    eat_player.stream = preload("res://sounds/slurp.wav")
 
 
 func play_crash() -> void:

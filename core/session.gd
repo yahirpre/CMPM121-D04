@@ -75,6 +75,7 @@ func is_fish(position: Vector2i):
 func check_eat(cell: Vector2i):
 	if is_fish(cell):
 		print("eat")
+		Sound.sound_bus.play_eat()
 		dragon.grow()
 		state.score += 1
 
