@@ -11,6 +11,7 @@ const DIRECTIONS := {
 	"ui_left": Vector2i.LEFT,
 	"ui_right": Vector2i.RIGHT,
 }
+const RESTART_KEY := KEY_R
 const LEVELS_FOLDER = "res://core/Levels/"
 const LEVEL_NAME = "Level1.txt"
 const LEVEL_PATH = LEVELS_FOLDER + LEVEL_NAME
@@ -55,6 +56,12 @@ func _draw_score() -> void:
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == RESTART_KEY:
+			_restart_game()
+			return
+
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
 			session.game_started = true
@@ -70,6 +77,10 @@ func _process(delta: float) -> void:
 		_draw_fish()
 		_draw_score()
 	_follow(delta)
+
+func _restart_game() -> void:
+	session = Session.new(LEVEL_PATH)
+
 
 
 ## Sky, light, and tiles live in app/stage.gd; the camera follows the head.
