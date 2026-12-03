@@ -28,7 +28,7 @@ func turn(direction: Vector2i) -> void:
 
 
 func grow():
-	body.append(body[0])
+	body.append(Kit.back_step(-1, body))
 
 
 ## Advance one cell, taking the next queued turn first. Wrapping around the grid is a

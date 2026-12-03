@@ -219,10 +219,10 @@ def build_wall(bm):
 
 def build_fish(bm):
     voxels(bm, ["""
-        f.fff.
-        ffffff
-        ffffff
-        f.fff.
+        ..f.
+        ffff
+        fff.
+        .ff.
         """])
 
 

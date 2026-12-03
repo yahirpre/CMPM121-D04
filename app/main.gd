@@ -22,6 +22,7 @@ var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var fish := MeshInstance3D.new()
 var score_label := Label.new()
+var controls_label := Label.new()
 var stage: Stage
 
 var _clock := 0.0
@@ -41,7 +42,12 @@ func _ready() -> void:
 	var canvas := CanvasLayer.new()
 	add_child(canvas)
 
-	score_label.position = Vector2(20, 20)
+	controls_label.position = Vector2(20, 4)
+	controls_label.add_theme_font_size_override("font_size", 24)
+	canvas.add_child(controls_label)
+	controls_label.text = "Controls: Arrow keys to move. R to restart level"
+
+	score_label.position = Vector2(20, 50)
 	score_label.add_theme_font_size_override("font_size", 24)
 	canvas.add_child(score_label)
 
