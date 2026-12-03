@@ -56,7 +56,6 @@ func _draw_score() -> void:
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
-
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == RESTART_KEY:
 			_restart_game()
@@ -80,12 +79,12 @@ func _process(delta: float) -> void:
 
 		if session.state.result == 1:
 			_next_level()
-			
+
 	_follow(delta)
+
 
 func _restart_game() -> void:
 	session = Session.new(_parse_level_path())
-
 
 
 ## Sky, light, and tiles live in app/stage.gd; the camera follows the head.
@@ -128,22 +127,24 @@ func _draw_fish() -> void:
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
 
+
 func _get_total_levels() -> int:
 	var count := 0
 	var files := DirAccess.get_files_at(LEVELS_FOLDER)
-	
+
 	for file_name in files:
 		if file_name.begins_with(LEVEL_FILE_PREFIX):
 			count += 1
-	
+
 	print(count)
 	return count
 
+
 func _parse_level_path() -> String:
 	return LEVELS_FOLDER + LEVEL_FILE_PREFIX + str(level_number) + ".txt"
+
 
 func _next_level() -> void:
 	level_number += 1
 	if level_number >= _get_total_levels():
 		session = Session.new(_parse_level_path())
-

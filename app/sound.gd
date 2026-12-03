@@ -26,13 +26,13 @@ func _ready() -> void:
 	win_player.stream = preload("res://sounds/win.wav")
 
 
-
 func play_crash() -> void:
 	crash_player.play()
 
 
 func play_eat() -> void:
 	eat_player.play()
+
 
 func play_win() -> void:
 	win_player.play()
