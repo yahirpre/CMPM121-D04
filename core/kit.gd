@@ -28,20 +28,22 @@ static func step(from: Vector2i, to: Vector2i) -> Vector2i:
 		d.y = -signi(d.y)
 	return d
 
+
 static func back_step(from: int, body: Array[Vector2i]) -> Vector2i:
-	if (from > 0):
-		var fromPoint = body[from]
-		var beforePoint = body[from-1]
-		var difference = beforePoint - fromPoint
-		return(fromPoint - difference)
-	elif (from < 0):
+	if from > 0:
+		var from_point = body[from]
+		var before_point = body[from - 1]
+		var difference = before_point - from_point
+		return from_point - difference
+
+	if from < 0:
 		from = body.size() + from
-		var fromPoint = body[from]
-		var beforePoint = body[from-1]
-		var difference = beforePoint - fromPoint
-		return(fromPoint - difference)
-	else:
-		return(body[from])
+		var from_point = body[from]
+		var before_point = body[from - 1]
+		var difference = before_point - from_point
+		return from_point - difference
+
+	return body[from]
 
 
 ## How many quarter turns make the piece's openings face the given sides.
