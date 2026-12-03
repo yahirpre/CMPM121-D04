@@ -36,6 +36,7 @@ func _init(level_path: String) -> void:
 func tick() -> bool:
 	if state.result == 0 and game_started:
 		if check_crash(dragon.next_cell()):
+			dragon.tick()
 			Sound.sound_bus.play_crash()
 			lose()
 		else:

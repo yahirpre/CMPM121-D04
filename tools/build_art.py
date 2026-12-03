@@ -215,7 +215,7 @@ def build_wall(bm):
         wwww
         wwww
         wwww
-        """] * 3)
+        """] * 4)
 
 def build_fish(bm):
     voxels(bm, ["""
