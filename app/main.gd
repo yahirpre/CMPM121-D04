@@ -22,6 +22,7 @@ var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
 var fish := MeshInstance3D.new()
 var score_label := Label.new()
+var stage: Stage
 
 var _clock := 0.0
 
@@ -89,8 +90,17 @@ func _restart_game() -> void:
 
 ## Sky, light, and tiles live in app/stage.gd; the camera follows the head.
 func _build_stage() -> void:
-	add_child(Stage.new(session.board.tiles, meshes))
-	add_child(camera)
+	# remove the previous stage if one exists
+	if stage != null:
+		stage.queue_free()
+
+	stage = Stage.new(session.board.tiles, meshes)
+	add_child(stage)
+
+	# add the camera only if it hasn't already been added
+	if camera.get_parent() == null:
+		add_child(camera)
+
 	camera.position = _center(session.dragon.body[0]) + CAMERA_OFFSET
 
 
@@ -146,5 +156,6 @@ func _parse_level_path() -> String:
 
 func _next_level() -> void:
 	level_number += 1
-	if level_number >= _get_total_levels():
+	if level_number <= _get_total_levels():
 		session = Session.new(_parse_level_path())
+		_build_stage()
