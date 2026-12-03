@@ -13,10 +13,10 @@ const DIRECTIONS := {
 }
 const RESTART_KEY := KEY_R
 const LEVELS_FOLDER = "res://core/Levels/"
-const LEVEL_NAME = "Level1.txt"
-const LEVEL_PATH = LEVELS_FOLDER + LEVEL_NAME
+const LEVEL_FILE_PREFIX = "Level"
 
-var session := Session.new(LEVEL_PATH)
+var level_number: int = 1
+var session := Session.new(_parse_level_path())
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var camera := Camera3D.new()
@@ -27,8 +27,8 @@ var _clock := 0.0
 
 
 func _ready() -> void:
-	print("Loading level from: ", LEVEL_PATH)
-	print("Level exists: ", FileAccess.file_exists(LEVEL_PATH))
+	print("Loading level from: ", _parse_level_path())
+	print("Level exists: ", FileAccess.file_exists(_parse_level_path()))
 
 	var sound_bus = Sound.new()
 	add_child(sound_bus)
@@ -72,14 +72,19 @@ func _process(delta: float) -> void:
 	_clock += delta
 	while _clock >= TICK_SECONDS:
 		_clock -= TICK_SECONDS
+
 		session.tick()
 		_draw_dragon()
 		_draw_fish()
 		_draw_score()
+
+		if session.state.result == 1:
+			_next_level()
+			
 	_follow(delta)
 
 func _restart_game() -> void:
-	session = Session.new(LEVEL_PATH)
+	session = Session.new(_parse_level_path())
 
 
 
@@ -122,3 +127,23 @@ func _draw_fish() -> void:
 
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
+
+func _get_total_levels() -> int:
+	var count := 0
+	var files := DirAccess.get_files_at(LEVELS_FOLDER)
+	
+	for file_name in files:
+		if file_name.begins_with(LEVEL_FILE_PREFIX):
+			count += 1
+	
+	print(count)
+	return count
+
+func _parse_level_path() -> String:
+	return LEVELS_FOLDER + LEVEL_FILE_PREFIX + str(level_number) + ".txt"
+
+func _next_level() -> void:
+	level_number += 1
+	if level_number >= _get_total_levels():
+		session = Session.new(_parse_level_path())
+

@@ -35,6 +35,7 @@ func _init(level_path: String) -> void:
 ## else, which is why they go here rather than in Dragon.tick.
 func tick() -> bool:
 	if state.result == 0 and game_started:
+
 		if check_crash(dragon.next_cell()):
 			Sound.sound_bus.play_crash()
 			lose()
@@ -66,6 +67,7 @@ func lose():
 
 func win():
 	print("Win")
+	Sound.sound_bus.play_win()
 	state.result = 1
 
 
@@ -101,5 +103,9 @@ func spawn_fish_next():
 		spawn_fish_at(board.food_spawns[next_fish])
 		next_fish += 1
 	else:
+		win()
 		print("All marked fish were eaten. Spawning randomly")
 		spawn_fish_random(board.size)
+
+
+	
