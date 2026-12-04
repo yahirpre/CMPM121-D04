@@ -59,7 +59,7 @@ func _ready() -> void:
 	level_complete_message.position = Vector2(
 		get_viewport().size.x / 2.0, get_viewport().size.y / 2.0
 	)
-	# level_complete_message.hide()
+	level_complete_message.hide()
 
 	_draw_score()
 

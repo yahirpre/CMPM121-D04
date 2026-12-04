@@ -34,7 +34,7 @@ already here from the starter; keep them accurate as you change things.
 
 ## Where things live
 
-Rules live in `core/` (this includes the Fish.gd for our food), events are handled within `session.gd`, drawing will stay in `main.gd` as it was before.
+Rules live in `core/`, events such as crashing or eating are handled within `session.gd`, drawing will stay in `main.gd` as it was before. Our level designs are stored inside of a sub folder of `core/` called `Levels/` and our sounds live outside of the `core/` folder in their own `sounds/` folder.
 
 ## Adding a tile kind
 
@@ -66,8 +66,8 @@ describe its transfer at three levels:_
 ### Data-Driven Content
 
 - **The problem:** Hard-coding levels as an array is less intuitive and make validating and testing them much more difficult.
-- _**The practice:** Use text files and characters to represent tiles in a level such as `# -> Wall`. The level then gets converted into an array and that array gets built onto the board in `board.gd`
-- _**The mechanism:** In GDScript, we have to create functions that verify that all characters in a level correlate to a specific tile like a wall or the eel. In Typescript, we could create `type Tile = "#" | "e" | " "` that can catch invalid tiles in a compile error.
+- **The practice:** Use text files and characters to represent tiles in a level such as `# -> Wall`. The level then gets converted into an array and that array gets built onto the board in `board.gd`
+- **The mechanism:** In GDScript, we have to create functions that verify that all characters in a level correlate to a specific tile like a wall or the eel. In Typescript, we could create `type Tile = "#" | "e" | " "` that can catch invalid tiles in a compile error.
 
 ## Sources we relied on
 
@@ -76,5 +76,5 @@ versions we run (Godot 4.7, Blender 5.2). Add a row when a decision depends on o
 
 | Claim | Source (link) | How we checked it |
 | --- | --- | --- |
-| _what the tool does_ | _manual page or source file_ | _what we ran or looked at_ |
 | Playing audio | [AudioStreamPlayer Documentation](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html) | Helped us understand how Godot plays audio feedback non-positionally for game events like losing/winning a level and eating a fish
+<!-- | _what the tool does_ | _manual page or source file_ | _what we ran or looked at_ | -->
