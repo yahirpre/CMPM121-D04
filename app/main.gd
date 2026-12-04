@@ -16,6 +16,7 @@ const LEVELS_FOLDER = "res://core/Levels/"
 const LEVEL_FILE_PREFIX = "Level"
 
 var level_number: int = 1
+var wait_for_next_level: bool = false
 var session := Session.new(_parse_level_path())
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
@@ -23,6 +24,7 @@ var camera := Camera3D.new()
 var fish := MeshInstance3D.new()
 var score_label := Label.new()
 var controls_label := Label.new()
+var level_complete_message := Label.new()
 var stage: Stage
 
 var _clock := 0.0
@@ -51,6 +53,12 @@ func _ready() -> void:
 	score_label.add_theme_font_size_override("font_size", 24)
 	canvas.add_child(score_label)
 
+	canvas.add_child((level_complete_message))
+	level_complete_message.add_theme_font_size_override("font_size", 35)
+	level_complete_message.text = "Level complete! Press an arrow key to move on"
+	level_complete_message.position = Vector2(get_viewport().size.x/2.0, get_viewport().size.y/2.0)
+	# level_complete_message.hide()
+
 	_draw_score()
 
 	add_child(fish)
@@ -70,8 +78,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
-			session.game_started = true
-			session.dragon.turn(DIRECTIONS[action])
+			if session.game_started == false:
+				session.game_started = true
+				session.dragon.turn(DIRECTIONS[action])
+			elif wait_for_next_level == true:
+				wait_for_next_level = false;
+				level_complete_message.hide()
+				_next_level()
+			else:
+				session.dragon.turn(DIRECTIONS[action])
 
 
 func _process(delta: float) -> void:
@@ -85,9 +100,14 @@ func _process(delta: float) -> void:
 		_draw_score()
 
 		if session.state.result == 1:
-			_next_level()
+			_win()
 
 	_follow(delta)
+
+
+func _win():
+	wait_for_next_level = true;
+	level_complete_message.show()
 
 
 func _restart_game() -> void:

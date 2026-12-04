@@ -102,7 +102,8 @@ func spawn_fish_next():
 		print("Spawning fish #", next_fish)
 		spawn_fish_at(board.food_spawns[next_fish])
 		next_fish += 1
-	else:
-		win()
+	elif (board.infinite_run == true):
 		print("All marked fish were eaten. Spawning randomly")
 		spawn_fish_random(board.size)
+	else:
+		win()

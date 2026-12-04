@@ -38,6 +38,7 @@ var food_spawns: Array[Vector2i] = [
 	Vector2i.ZERO,
 	Vector2i.ZERO
 ]
+var infinite_run = false
 
 
 ## A floor ringed by walls: the default until you load levels from text files.
