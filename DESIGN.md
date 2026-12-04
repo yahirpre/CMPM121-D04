@@ -42,15 +42,19 @@ New tile idea: fish tiles that hold food for the player.
 
 General process:
 1. Add a file for its class in core folder,
-2. Use `build_art.py` to create its visual
+2. Use `build_art.py` to create its visual and its build function
 3. Add to `board.gd` so it can actually be added to the stage data
 4. Include any tick calls in `main.gd`
 
 ## Patterns, and what they bought us
 
-_Each pattern you used on purpose, where it is, and what it made easier (or harder).
-Where a SOLID principle explains why it helped (for example, open/closed: a new tile
-kind or powerup is added, not edited in), say which one._
+| Pattern | Location | Explanation |
+| --- | --- | --- |
+| Data-Driven Content | `core/Levels/` | The Level*.txt file parsing keeps us from having to hard code every level with verbose blocks of code and makes validating these levels with tests much easier. |
+| Command Queue | `core/dragon.gd` | `dragon._turns` functions like a command queue, holding each turn until the next tick can execute it. It helps handle quick player input |
+| Flyweight | `app/main.gd` | `meshes` is a Dictionary that holds the necessary keys and corresponding kit pieces for items. Drawing an object calls `meshes` instead of each instance holding the reference which saves memory. |
+| Single Responsibility Principle | `app/sound.gd` | The Sound class handles the creation of AudioStreamPlayer objects and preloading of audio assets. No other file deals with sound unless using the global `sound_bus` object to play a sound such as `play_crash  |
+| Open/Closed Principle | `core/Levels/` | A new level requires creating a new file without editing any existing file. Editing a level requires little understanding of other scripts |
 
 
 ## One idea we carried over
@@ -59,10 +63,11 @@ _Pick one idea you used earlier this quarter in TypeScript (for example a Comman
 a core kept apart from the framework, data-driven content, or a boundary gate) and
 describe its transfer at three levels:_
 
-- _**The problem:** what goes wrong without it, in any engine or language._
-- _**The practice:** what we do about it, the same here as in our TypeScript Demos._
-- _**The mechanism:** how Godot, GDScript, or Blender does it, and what changed from
-  TypeScript (what got easier, what got harder, what we had to give up)._
+### Data-Driven Content
+
+- **The problem:** Hard-coding levels as an array is less intuitive and make validating and testing them much more difficult.
+- _**The practice:** Use text files and characters to represent tiles in a level such as `# -> Wall`. The level then gets converted into an array and that array gets built onto the board in `board.gd`
+- _**The mechanism:** In GDScript, we have to create functions that verify that all characters in a level correlate to a specific tile like a wall or the eel. In Typescript, we could create `type Tile = "#" | "e" | " "` that can catch invalid tiles in a compile error.
 
 ## Sources we relied on
 
