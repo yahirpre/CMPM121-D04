@@ -53,10 +53,12 @@ func _ready() -> void:
 	score_label.add_theme_font_size_override("font_size", 24)
 	canvas.add_child(score_label)
 
-	canvas.add_child((level_complete_message))
+	canvas.add_child(level_complete_message)
 	level_complete_message.add_theme_font_size_override("font_size", 35)
 	level_complete_message.text = "Level complete! Press an arrow key to move on"
-	level_complete_message.position = Vector2(get_viewport().size.x/2.0, get_viewport().size.y/2.0)
+	level_complete_message.position = Vector2(
+		get_viewport().size.x / 2.0, get_viewport().size.y / 2.0
+	)
 	# level_complete_message.hide()
 
 	_draw_score()
@@ -82,7 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				session.game_started = true
 				session.dragon.turn(DIRECTIONS[action])
 			elif wait_for_next_level == true:
-				wait_for_next_level = false;
+				wait_for_next_level = false
 				level_complete_message.hide()
 				_next_level()
 			else:
@@ -106,7 +108,7 @@ func _process(delta: float) -> void:
 
 
 func _win():
-	wait_for_next_level = true;
+	wait_for_next_level = true
 	level_complete_message.show()
 
 
