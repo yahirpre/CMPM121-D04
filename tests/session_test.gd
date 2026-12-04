@@ -2,6 +2,7 @@ extends "res://tests/test_case.gd"
 
 const LEVEL: String = "./core/Levels/DebugLevel.txt"
 
+
 func test_a_tick_moves_the_dragon_head() -> void:
 	var session := Session.new(LEVEL)
 	session.game_started = true

@@ -1,6 +1,8 @@
-# D4 dev starter (proof of concept)
+# D4 Demo
+### Serena Heath, Yahir Prenger
+#### Generated from [D4 Starter](https://github.com/ucsc-cmpm-121-f26/d4-starter)
 
-A voxel dragon on a grid, snake rules: Godot and Blender, driven from text, with the same task
+A voxel eel on a grid, snake rules: Godot and Blender, driven from text, with the same task
 habits as D3. The dragon moves and turns; food, growth, and collisions are yours to add,
 in `core/session.gd`.
 
@@ -10,7 +12,7 @@ in `core/session.gd`.
 | Make the art | `deno task art` | Runs `tools/build_art.py` with Blender as a Python library (`bpy`), writes `art/dragon_kit.glb` and `art/dragon_kit.blend` |
 | Make the art on an Intel Mac | `deno task art:lts` | Same script, Blender 4.5 LTS |
 | Check this computer | `deno task doctor` | Tries every step and prints a report to paste into Canvas |
-| See the kit in the game's lighting | `deno task kit` | Every piece in a row, plus a sample dragon bending through turns |
+| See the kit in the game's lighting | `deno task kit` | Every piece in a row, plus a sample eel bending through turns |
 | Play it | `deno task dev` | Runs the game in a native window |
 | Open the editor | `deno task edit` | The graphical editor is still there when you want it |
 | Look at the kit in Blender | `deno task blender` | Opens `art/dragon_kit.blend` in the Blender app, if installed (optional) |
@@ -79,9 +81,13 @@ to the code's kit. The docstring at the top of `build_art.py` repeats these step
 - `core/kit.gd`: which piece (head, straight, turn, tail) goes in each cell and how far to rotate it.
 - `core/board.gd`: the tile vocabulary: which kind of tile is in each cell, and what each kind
   means to the rules (`Board.TILES`).
+- `core/Levels`: the level folder that contains .txt files representing the level layouts
+- `core/Levels/EmptyLevel.txt`: an empty level layout containing the instructions and key for creating a new level
 - `app/main.gd`: the engine adapter. Keeps the clock, ticks the session, draws the dragon with four
   shared meshes, and follows it with the camera.
 - `app/stage.gd`: sky, sun, glow, fog, and one instanced mesh per tile kind.
+- `app/sound.gd`: the Sound class that instantiates a global sound-bus variable that can be used to call functions that play the sounds
+- `sounds/`: folder that holds the audio files for sound effects 
 - `tools/build_art.py`: Blender as code. The dragon kit is drawn as ASCII voxel layers; edit, run
   `deno task art`, replay. Its output: `art/dragon_kit.glb` (committed; the game loads it) and
   `art/dragon_kit.blend` (gitignored; for looking around in Blender).

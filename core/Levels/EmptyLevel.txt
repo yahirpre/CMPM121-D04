@@ -13,6 +13,9 @@
 // When reading line numbers to figure out the coordinates, think of the first
 // line as 0 and then count up. It's the Javascript coordinate system (So
 // (0, 0) is the upper left corner!)
+
+// When finished, make sure the filename follows the 'Level[level number].txt' format
+// Example: Level1.txt, Level36.txt
 ##############################
 #   e                        #
 #                            #

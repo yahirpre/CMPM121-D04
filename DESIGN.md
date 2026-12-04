@@ -52,6 +52,7 @@ _Each pattern you used on purpose, where it is, and what it made easier (or hard
 Where a SOLID principle explains why it helped (for example, open/closed: a new tile
 kind or powerup is added, not edited in), say which one._
 
+
 ## One idea we carried over
 
 _Pick one idea you used earlier this quarter in TypeScript (for example a Command queue,
@@ -71,3 +72,4 @@ versions we run (Godot 4.7, Blender 5.2). Add a row when a decision depends on o
 | Claim | Source (link) | How we checked it |
 | --- | --- | --- |
 | _what the tool does_ | _manual page or source file_ | _what we ran or looked at_ |
+| Playing audio | [AudioStreamPlayer Documentation](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html) | Helped us understand how Godot plays audio feedback non-positionally for game events like losing/winning a level and eating a fish

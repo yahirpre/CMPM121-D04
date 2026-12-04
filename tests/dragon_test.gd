@@ -1,8 +1,8 @@
 extends "res://tests/test_case.gd"
 
-
 const LEVEL: Vector2i = Vector2i(10, 10)
 const SPAWN: Vector2i = Vector2i(5, 5)
+
 
 func test_moves_one_cell_per_tick() -> void:
 	var dragon := Dragon.new(SPAWN, LEVEL, 3)

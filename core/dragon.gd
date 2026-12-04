@@ -28,7 +28,7 @@ func turn(direction: Vector2i) -> void:
 
 
 func grow():
-	body.append(body[0])
+	body.append(Kit.back_step(-1, body))
 
 
 ## Advance one cell, taking the next queued turn first. Wrapping around the grid is a
@@ -36,6 +36,14 @@ func grow():
 func tick() -> void:
 	if not _turns.is_empty():
 		heading = _turns.pop_front()
-	var head := body[0] + heading
-	body.push_front(Vector2i(posmod(head.x, size.x), posmod(head.y, size.y)))
+	body.push_front(_wrap(body[0] + heading))
 	body.pop_back()
+
+
+func next_cell() -> Vector2i:
+	var next_heading: Vector2i = heading if _turns.is_empty() else _turns.front()
+	return _wrap(body[0] + next_heading)
+
+
+func _wrap(cell: Vector2i) -> Vector2i:
+	return Vector2i(posmod(cell.x, size.x), posmod(cell.y, size.y))
